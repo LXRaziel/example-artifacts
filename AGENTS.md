@@ -1,0 +1,50 @@
+---
+name: Agent Entry File
+description: Entry point for AI agents working in example-artifacts. Summarizes the repository and links to detailed docs, skills, current state, and history.
+tags:
+  - agents/entry
+updated: 2026-12-04
+---
+
+# Agent Entry File
+
+> [!info] Audience
+> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md`.
+
+Example TypeScript command line tool that shows how a program sold on LXRaziel verifies its license, checks for a new version and downloads only the changed release artifacts through the LXRaziel developer API.
+
+## Tech Stack
+
+- TypeScript on Node 20 or later (planned in [[open-work]]).
+
+## Repository Map
+
+| Path | Purpose |
+|------|---------|
+| `README.md` | Human-facing overview. |
+| `LICENSE` | MIT license. |
+
+## Key Boundaries
+
+- This repository is an example consumer of the LXRaziel developer API. It integrates with LXRaziel only through the HTTP endpoints under `{SERVER_URL}/api`.
+
+## Documentation
+
+- None yet.
+
+## Skills
+
+- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how to keep `AGENTS.md` and `.agents/` current after any change.
+
+## State and History
+
+- [Project Status](.agents/state/project-status.md): current state of the repository
+- [Open Work](.agents/state/open-work.md): in-progress and planned work
+- [Known Issues](.agents/state/known-issues.md): known bugs and limitations
+- [History Index](.agents/history/history-index.md): chronological record of changes
+- [Decisions Index](.agents/decisions/decisions-index.md): significant technical decisions
+
+## Working Rules
+
+- Before starting a task, read Project Status and Open Work.
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
