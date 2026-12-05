@@ -28,6 +28,7 @@ Example TypeScript command line tool that shows how a program sold on LXRaziel v
 | `test/` | Test suites. |
 | `.github/workflows/` | Checks and release CI (build, attach, sync). |
 | `.env.example` | Environment variables the app reads. |
+| `wiki/logs/` | Changelog per release (`wiki/logs/{major}/{minor}/{patch}/CHANGELOG.md`). |
 | `README.md` | Human-facing overview. |
 
 ## Key Boundaries
