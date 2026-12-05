@@ -35,6 +35,11 @@ npm run build          # write this version's release artifacts into dist/
 - **Update:** `npm run update` sends the name and SHA-256 of every downloaded artifact
   to `POST /api/update/artifact`, downloads every changed artifact in parallel from its
   signed link and keeps a file only if its SHA-256 matches.
+- **Release:** when a release is published, `.github/workflows/release-sync.yml` runs
+  `npm run build`, attaches `dist/*` to the release, then calls `POST /api/sync` with
+  the `SERVER_URL` and `ORG_TOKEN` repository secrets (variables `ORG_SLUG` and
+  `REPO_SLUG` default to the GitHub names). Bump `package.json` before tagging, since
+  the artifact names carry its version.
 
 ## Test
 
