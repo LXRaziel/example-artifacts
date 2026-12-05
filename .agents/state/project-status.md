@@ -9,22 +9,29 @@ updated: 2026-12-04
 # Project Status
 
 > [!abstract] Snapshot
-> The repository holds only `README.md`, `LICENSE` and these agent docs. The example application is planned in [[open-work]].
+> Working artifacts example: license gate, per IP rate limit, version check, parallel artifact update and a release build. Release sync CI and the 1.0.0 release are in [[open-work]].
 
 ## Implemented Capabilities
 
-- None yet.
+- License check with a ten minute cache and a 403 gate: complete, see [[app-structure]]
+- Per IP rate limit on the page: complete
+- Version check shown on `/`: complete
+- Artifact update with `npm run update`: complete, see [[update-artifacts]]
+- Release artifacts with `npm run build`: complete, see [[build-artifacts]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| None | none | not run | 2026-12-04 |
+| Types | `npm run typecheck` | pass | 2026-12-05 |
+| Tests | `npm test` | pass (5) | 2026-12-05 |
+| Build | `npm run build` | pass | 2026-12-05 |
 
 ## Versions and Environment
 
-- No runtime pinned yet.
+- Node 20 or later (`engines` in `package.json`).
+- tsx 4, TypeScript 5.9, no runtime framework (`package.json`).
 
 ## Last Change
 
-- [[2026-12-04-plan-example-app|Plan the example application]]
+- [[2026-12-05-build-example-artifacts|Build the Example Artifacts App]]

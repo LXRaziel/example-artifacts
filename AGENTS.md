@@ -15,14 +15,19 @@ Example TypeScript command line tool that shows how a program sold on LXRaziel v
 
 ## Tech Stack
 
-- TypeScript on Node 20 or later (planned in [[open-work]]).
+- TypeScript 5.9 on Node 20 or later, run with `tsx` (`package.json`).
+- `node:http` for the page; no framework.
+- Tests: `node:test` through `tsx --test`.
 
 ## Repository Map
 
 | Path | Purpose |
 |------|---------|
+| `src/` | The app, one responsibility per file. |
+| `scripts/` | `build.ts`, the release artifacts. |
+| `test/` | Test suites. |
+| `.env.example` | Environment variables the app reads. |
 | `README.md` | Human-facing overview. |
-| `LICENSE` | MIT license. |
 
 ## Key Boundaries
 
@@ -30,10 +35,15 @@ Example TypeScript command line tool that shows how a program sold on LXRaziel v
 
 ## Documentation
 
-- None yet.
+- [Application Structure](.agents/app/app-structure.md): files, update flow and invariants.
+- [LXRaziel Integration](.agents/app/lxraziel-integration.md): endpoints called and fields used.
 
 ## Skills
 
+- [Run the Artifacts Page](.agents/skills/app/run-the-page.md): start it locally.
+- [Update Artifacts](.agents/skills/app/update-artifacts.md): `npm run update`.
+- [Build Release Artifacts](.agents/skills/app/build-artifacts.md): `npm run build`.
+- [Run Tests](.agents/skills/app/run-tests.md): type check and tests.
 - [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how to keep `AGENTS.md` and `.agents/` current after any change.
 
 ## State and History
