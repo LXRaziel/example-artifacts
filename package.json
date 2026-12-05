@@ -1,6 +1,6 @@
 {
   "name": "example-artifacts",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Example app that verifies its license, checks its version and updates its release artifacts through LXRaziel.",
   "license": "MIT",
