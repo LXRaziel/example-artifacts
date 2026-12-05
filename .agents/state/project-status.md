@@ -36,4 +36,4 @@ updated: 2026-12-04
 
 ## Last Change
 
-- [[2026-12-05-release-1-0-0|Release 1.0.0]]
+- [[2026-12-05-audit-agent-docs|Audit Agent Docs]]
