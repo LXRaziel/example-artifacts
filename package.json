@@ -1,0 +1,23 @@
+{
+  "name": "example-artifacts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Example app that verifies its license, checks its version and updates its release artifacts through LXRaziel.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "update": "tsx --env-file-if-exists=.env src/update/cli.ts",
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "~5.9.3"
+  }
+}
