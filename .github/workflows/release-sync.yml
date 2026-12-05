@@ -1,0 +1,78 @@
+# Builds the release artifacts, attaches them to the GitHub release, then tells
+# LXRaziel about the release, so its version check and artifact updates see it.
+#
+# Repository settings, Secrets and variables, Actions:
+#   secrets   SERVER_URL  the LXRaziel server's domain, for example https://server.example.com
+#             ORG_TOKEN   an org token from LXRaziel, Organization settings, Tokens
+#   variables ORG_SLUG, REPO_SLUG  this repository on LXRaziel (default: the GitHub owner and name)
+name: Release sync
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artifacts:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The repository uses SHA-256 object names, which actions/checkout cannot
+      # fetch into its SHA-1 clone, so check out with plain git.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch -q --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Attach the artifacts to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
+  sync:
+    needs: artifacts
+    # Runs after the artifacts on a release, and alone when started by hand.
+    if: always() && (needs.artifacts.result == 'success' || needs.artifacts.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync releases with LXRaziel
+        env:
+          SERVER_URL: ${{ secrets.SERVER_URL }}
+          ORG_TOKEN: ${{ secrets.ORG_TOKEN }}
+          ORG_SLUG: ${{ vars.ORG_SLUG || github.repository_owner }}
+          REPO_SLUG: ${{ vars.REPO_SLUG || github.event.repository.name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$SERVER_URL" ] || [ -z "$ORG_TOKEN" ]; then
+            echo "::error::Set the SERVER_URL and ORG_TOKEN repository secrets."
+            exit 1
+          fi
+          case "$SERVER_URL" in http://*|https://*) ;; *) SERVER_URL="https://$SERVER_URL" ;; esac
+          SERVER_URL="${SERVER_URL%/}"
+          SERVER_URL="${SERVER_URL%/api}"
+          curl -sS --fail-with-body --retry 3 --retry-all-errors -X POST "$SERVER_URL/api/sync" \
+            -H "Authorization: Bearer $ORG_TOKEN" \
+            -H 'Content-Type: application/json' \
+            -H 'User-Agent: github-actions-release-sync' \
+            -H 'X-CI-Provider: github-actions' \
+            -H "X-CI-Repository: $GITHUB_REPOSITORY" \
+            -H "X-CI-Ref: $GITHUB_REF" \
+            -H "X-CI-Event: $GITHUB_EVENT_NAME" \
+            -H "X-CI-Actor: $GITHUB_ACTOR" \
+            -H "X-CI-Run-Url: $RUN_URL" \
+            -d "{\"org_slug\":\"$ORG_SLUG\",\"repo_slug\":\"$REPO_SLUG\"}"

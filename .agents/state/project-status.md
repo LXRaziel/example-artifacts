@@ -9,7 +9,7 @@ updated: 2026-12-04
 # Project Status
 
 > [!abstract] Snapshot
-> Working artifacts example: license gate, per IP rate limit, version check, parallel artifact update and a release build. Release sync CI and the 1.0.0 release are in [[open-work]].
+> Working artifacts example with checks and release CI. The 1.0.0 release is in [[open-work]].
 
 ## Implemented Capabilities
 
@@ -18,6 +18,7 @@ updated: 2026-12-04
 - Version check shown on `/`: complete
 - Artifact update with `npm run update`: complete, see [[update-artifacts]]
 - Release artifacts with `npm run build`: complete, see [[build-artifacts]]
+- Checks and release workflows: complete, see [[release-sync]]
 
 ## Build and Test Health
 
@@ -29,9 +30,9 @@ updated: 2026-12-04
 
 ## Versions and Environment
 
-- Node 20 or later (`engines` in `package.json`).
+- Node 20 or later (`engines` in `package.json`); CI uses Node 22.
 - tsx 4, TypeScript 5.9, no runtime framework (`package.json`).
 
 ## Last Change
 
-- [[2026-12-05-build-example-artifacts|Build the Example Artifacts App]]
+- [[2026-12-05-add-release-sync-ci|Add Release Sync CI]]
