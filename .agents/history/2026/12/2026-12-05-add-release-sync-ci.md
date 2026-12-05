@@ -1,6 +1,6 @@
 ---
 name: 2026-12-05 Add Release Sync CI
-description: Added GitHub Actions workflows: checks on every push and pull request, and a release workflow that builds and attaches the artifacts, then syncs LXRaziel with an org token.
+description: "Added GitHub Actions workflows: checks on every push and pull request, and a release workflow that builds and attaches the artifacts, then syncs LXRaziel with an org token."
 tags:
   - agents/history
   - area/ci
